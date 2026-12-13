@@ -36,7 +36,7 @@
 .glade .terrain{inset:0}
 .glade .sketchbook{position:absolute;width:max(40.5%,27rem);height:auto;bottom:6.6%;left:48.25%;}
 /* 只淡化複合圖下緣多出來的草皮，保留靴子下方原畫的接觸陰影。 */
-.sketchbook img{
+.sketchbook img,.sketchbook .seated{
   mask-image:radial-gradient(ellipse 23% 20% at 47% 83%,black 72%,transparent),
     linear-gradient(184deg,black 80%,transparent 89%);
 }
@@ -105,8 +105,9 @@
 
 /* 與原始遠景共用 object-fit、object-position 和視差容器。 */
 .sky .glade .daylight{position:absolute;left:-1.55%;top:-1.55%;width:103.1%;height:103.1%}
-.sketchbook.rigged img{position:relative;clip-path:polygon(0.000% 0.000%,41.667% 0.000%,41.667% 19.444%,47.708% 19.444%,48.889% 17.778%,50.278% 15.222%,52.083% 13.333%,53.611% 12.333%,55.625% 12.667%,57.431% 14.111%,60.000% 15.222%,65.625% 13.333%,65.625% 0.000%,100.000% 0.000%,100.000% 100.000%,0.000% 100.000%,0.000% 71.556%,12.361% 71.556%,15.000% 73.000%,18.333% 73.889%,21.806% 73.556%,23.125% 73.000%,22.153% 71.444%,22.431% 69.111%,22.917% 66.667%,22.778% 66.222%,23.264% 63.111%,24.375% 61.556%,25.486% 61.667%,26.042% 59.444%,24.306% 54.333%,0.000% 54.333%)}
+.sketchbook.rigged img{visibility:hidden}
+.sketchbook .seated{z-index:1}
+.sketchbook .ears,.sketchbook .blink{z-index:2}
 .glade .sketchbook{filter:brightness(calc(1 - .13 * var(--dusk,0))) saturate(calc(1 - .1 * var(--dusk,0)))}
 .glade .bracken,.glade .tendrils img{filter:brightness(calc(1 - .22 * var(--dusk,0)))}
 .glade .moth i{filter:drop-shadow(0 0 calc(6px * var(--dusk,0)) rgba(255,217,149,var(--dusk,0)))}
-

@@ -15,7 +15,7 @@
     pair.prepend(c);
     return ctx;
   }
-  const ears=layer('ears',520,-35,475,254);
+  const ears=layer('ears',622,0,368,224);
   const tail=layer('dragon',0,344,400,336);
   function paint(ctx,path,fill,stroke,width=3.4) {
     const p=new Path2D(path);
@@ -27,33 +27,60 @@
     colors.forEach((color,i)=>g.addColorStop(i/(colors.length-1),color));
     return g;
   }
-  // 耳根固定在額頭後方。外緣先向側面轉，接著耳尖向前翻，露出耳背。
-  function ear(near,amount) {
-    const ctx=ears;
-    ctx.save();
-    ctx.translate(near?813:725,near?164:154);
-    ctx.rotate((near?-.30:-.58)+(near ? .78 : -.68)*amount);
-    const H=near?160:142;
-    const h=H-amount*45, bend=(near?1:-1)*amount*31;
-    const fur=gradient(ctx,-48,-30,46,-90,['#efc699','#f7d5ad','#ffebc9']);
-    paint(ctx,`M-48 24 Q-58 -38 -26 ${-h*.71} Q${bend-5} ${-h-10} ${bend+2} ${-h}
-      Q${bend+34} ${-h*.72} 51 22`,fur,'#38281d',4.6);
-    paint(ctx,`M-35 -2 Q-34 -66 ${bend} ${-h+25} Q${bend+14} ${-h+26} 19 -1
-      L5 -18 L10 -7 L-9 -22 L-7 -8 L-26 -24 L-21 1`,
-      gradient(ctx,0,-h,0,0,['#a96042','#df996d','#f3c59c']),'#996442',2.6);
-    paint(ctx,`M-43 -31 Q-33 ${-h+42} ${bend} ${-h+6}`,null,'#fff2d5',4);
-    paint(ctx,'M-32 -9 l5 12 m5 -26 l10 14 m0 -4 l6 5 M13 -23 l6 17',null,'#8b5a40',2);
-    const f=Math.max(0,(amount-.37)/.63);
-    if(f>0){
-      const dir=near?1:-1;
-      ctx.save();ctx.globalAlpha=Math.min(1,f*3);ctx.translate(bend,-h+2);ctx.scale(dir,1);
-      paint(ctx,`M-18 ${f*37} Q-6 -10 18 15 Q${21+f*33} ${18+f*20} ${21+f*18} ${16+f*58}
-        Q${17+f*16} ${18+f*58} -18 ${37*f}Z`,fur,'#503526',3.5);
-      paint(ctx,'M3 8 Q19 15 23 23',null,'#fff3db',3);
-      ctx.restore();
+  // NB3 的兩張透明畫格表以雙眼對位。只替換耳朵和額頂，保留原畫臉部與眨眼。
+  const sheet = new Image();
+  const earWidth = 368, earHeight = 224;
+  let lastFrame = -1;
+  // 每個時間點以秒為單位。短促轉向、停留、放鬆，最後回到原畫。
+  const listen = [[0,0],[.05,1],[.10,2],[.15,3],[.20,4],[.24,5],[.30,6],
+    [.36,7],[.41,12],[.46,8],[.59,12],[.64,7],[.70,10],[.76,11],
+    [.82,4],[.90,3],[.97,2],[1.04,1],[1.12,0]];
+  const flick = [[0,0],[.04,1],[.10,2],[.16,3],[.25,2],[.32,1],[.39,0]];
+  function frameAt(keys, seconds) {
+    let frame = 0;
+    for (const [at, cell] of keys) {
+      if (seconds < at) break;
+      frame = cell;
     }
-    ctx.restore();
+    return frame;
   }
+  function showEars(frame) {
+    if (lastFrame === frame || !sheet.complete || !sheet.naturalWidth) return;
+    lastFrame = frame;
+    ears.clearRect(622,0,earWidth,earHeight);
+    function draw(cell, start, width) {
+      const x = (cell%4)*earWidth, y = Math.floor(cell/4)*earHeight;
+      ears.drawImage(sheet,x+start,y,width,earHeight,622+start,0,width,earHeight);
+    }
+    if (frame === 12) {
+      // 兩耳不同步。左耳先停一格，右耳再往後轉。
+      draw(7,0,132);
+      draw(9,132,earWidth-132);
+    } else draw(frame,0,earWidth);
+  }
+  // 將固定部分畫一次，避免瀏覽器合成遮罩與視差時又露出原本的耳朵和毛尾。
+  const original = pair.querySelector('img');
+  const seated = layer('seated',0,0,1440,900);
+  const outline = new Path2D('M0 0 H1440 V900 H0 V644 H178 L216 657 264 665 314 662 333 657 319 643 323 622 330 600 328 596 335 568 351 554 367 555 375 535 350 489 H0 Z');
+  function placePortrait() {
+    if (!original.complete || !original.naturalWidth) return;
+    seated.clearRect(0,0,1440,900);
+    seated.save();
+    seated.clip(outline);
+    seated.drawImage(original,0,0,1440,900);
+    seated.restore();
+    if (sheet.complete && sheet.naturalWidth) {
+      seated.clearRect(622,0,368,191);
+      showEars(0);
+      pair.classList.add('ear-ready');
+    }
+    pair.classList.add('rigged');
+  }
+  original.addEventListener('load',placePortrait);
+  sheet.onload = placePortrait;
+  sheet.src = 'assets/fox-ears.webp?v=121';
+  placePortrait();
+
   // 每一節都保持長度。波由尾根傳向末端，腹甲和鱗斑沿同一組法線生長。
   const angles=[173,174,176,179,181,184,190,202,217,232,248,265,278,290,303,314,324];
   function dragon(t,swish) {
@@ -105,11 +132,14 @@
   const pulse=(t,at,w)=>Math.exp(-(((t-at)/w)**2));
   function pose(t) {
     const dt=t-reply;
-    const left=pulse(t%9.8,2.1,.19)+.52*pulse(t%9.8,2.54,.12)+.72*pulse(t%9.8,7,.26);
-    const right=pulse(t%12.3,4.52,.25)+.59*pulse(t%12.3,4.97,.14)+.8*pulse(t%12.3,7.17,.2);
-    ears.clearRect(520,-35,475,254);
-    ear(false,Math.min(1,left+pulse(dt,.22,.15)));
-    ear(true,Math.min(1,right+pulse(dt,.37,.18)+.52*pulse(dt,.78,.12)));
+    const cycle=t%16.8;
+    let frame=0;
+    if(dt<1.3) frame=frameAt(listen,dt);
+    else if(cycle>=11.4) frame=frameAt(flick,cycle-11.4);
+    else if(cycle>=6.7) frame=frameAt(listen,cycle-6.7);
+    else if(cycle>=1.8) frame=frameAt(flick,cycle-1.8);
+    showEars(frame);
+
     dragon(t,Math.sin(dt*8)*pulse(dt,.68,.44));
   }
   function animate() {
@@ -123,16 +153,17 @@
     clearTimeout(timer);
     previous=0;
     if(glade.classList.contains('active')) animate();
+    else showEars(0);
   }
   // 輕點白狐會抖耳，尾尖跟著回應。點擊導覽或按鈕不會觸發。
   home.addEventListener('click',e=>{
     if(e.target.closest('button,a')||!glade.classList.contains('active'))return;
     const box=pair.getBoundingClientRect();
     const x=1440*(e.clientX-box.left)/box.width, y=900*(e.clientY-box.top)/box.height;
-    if(x>625&&x<1360&&y>0&&y<610)reply=elapsed;
+    if(elapsed-reply>1.15&&x>625&&x<1360&&y>0&&y<610)reply=elapsed;
   });
   pose(0);
-  pair.classList.add('rigged');
+
   new MutationObserver(sync).observe(glade,{attributes:true,attributeFilter:['class']});
   sync();
 })();

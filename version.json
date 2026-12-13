@@ -1,7 +1,7 @@
 {
   "appName": "FloofyFox 作品集",
   "fileName": "index.html",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "modifiedDate": "2026-12-14",
   "creator": "FloofyFox",
   "creatorUrl": "https://github.com/Teafox113",
@@ -16,10 +16,10 @@
     "鐵狐體試字",
     "選用合成配樂",
     "可暫停的森林分層插畫",
-    "白狐折耳、龍尾擺動與當地時段光影"
+    "白狐轉耳連續畫格、龍尾擺動與當地時段光影"
   ],
   "releaseNotes": [
-    "白狐會折耳回應輕點，工匠的龍尾會擺動，拱門外的天色隨訪客裝置的當地時間變化。"
+    "白狐耳朵改用 Nano Banana 3 連續畫格，輕點白狐時會轉耳、停一下，再慢慢放鬆。"
   ],
   "thirdPartyLibraries": [
     "Fraunces (Fontsource 5.3.2) OFL-1.1",

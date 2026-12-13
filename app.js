@@ -97,8 +97,8 @@ function about(){
     '<div class="actions">'+action(gh,'我的 GitHub','github',true)+'</div></div>';
 }
 function info(){
-  return '<div class="copy info"><h2 id="panel-title">網站資訊</h2><div class="byline">FloofyFox · 作品集 v1.2.0 · 2026-12-14</div>'+
-    '<h3>本版內容</h3><p>輕點白狐，牠會折一下耳朵。工匠的龍尾會跟著輕擺。拱門外的晨昏依裝置的當地時間呈現，不使用定位。「公主的防線」仍在開發中，可開啟試玩版。首頁有 FloofyFox 的原創角色和白狐。石座和草地會一起移動，前方的藤蔓、蝴蝶與蕨葉各有不同的速度。可按右下角的按鈕暫停動態，也會依裝置的減少動態設定顯示靜態插畫。</p><p>作品集收錄互動網站、遊戲與工具，可搜尋、切換清單、查看作品畫面和試寫鐵狐體。深淵彈珠的封面取自遊戲主畫面，其餘封面為作品意象插畫。各作品的支援環境與授權請見原專案。</p>'+
+  return '<div class="copy info"><h2 id="panel-title">網站資訊</h2><div class="byline">FloofyFox · 作品集 v1.2.1 · 2026-12-14</div>'+
+    '<h3>本版內容</h3><p>輕點白狐，牠會把耳朵轉向兩側，再慢慢豎起來。工匠的龍尾會跟著輕擺。拱門外的晨昏依裝置的當地時間呈現，不使用定位。「公主的防線」仍在開發中，可開啟試玩版。首頁有 FloofyFox 的原創角色和白狐。石座和草地會一起移動，前方的藤蔓、蝴蝶與蕨葉各有不同的速度。可按右下角的按鈕暫停動態，也會依裝置的減少動態設定顯示靜態插畫。</p><p>作品集收錄互動網站、遊戲與工具，可搜尋、切換清單、查看作品畫面和試寫鐵狐體。深淵彈珠的封面取自遊戲主畫面，其餘封面為作品意象插畫。各作品的支援環境與授權請見原專案。</p>'+
     '<h3>隱私與使用</h3><p>搜尋、試字與音樂都在瀏覽器內處理。本站沒有加入訪客追蹤，重新整理即清除輸入。外部網站和代管服務依各自的政策處理連線。作品清單由作者整理，沒有即時同步。</p>'+
     '<h3>素材與授權</h3><p>首頁插畫使用 imagegen 與 Nano Banana 3 輔助繪製，作品意象插畫使用 imagegen。頭像由 FloofyFox 提供。配樂由瀏覽器合成。本站使用原生 JavaScript。</p>'+
     '<div class="credits"><a href="assets/OFL-Fraunces.txt" target="_blank" rel="noopener">Fraunces · OFL 1.1</a><a href="assets/OFL-Vulpes.txt" target="_blank" rel="noopener">鐵狐體 · OFL 1.1</a><a href="credits.txt" target="_blank" rel="noopener">完整素材來源</a></div></div>';
@@ -156,6 +156,3 @@ music.onclick=async()=>{
 };
 window.addEventListener('pagehide',stop);
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&bus)stop()});
-
-
-

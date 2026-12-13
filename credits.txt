@@ -1,8 +1,8 @@
-FloofyFox · 作品集 v1.2.0
+FloofyFox · 作品集 v1.2.1
 更新日期 2026-12-14
 https://github.com/Teafox113
 
-網站自製介面及旋律由本專案提供。作者頭像為 FloofyFox 提供的創作者識別。首頁原創角色由 FloofyFox 提供。森林插畫以 imagegen 繪製初稿，搭配 Google Nano Banana 3 製作角色、背景和植被圖層。白狐折耳、龍尾與拱門光影由本專案以原生 Canvas 繪製。作品意象圖使用 imagegen 協助繪製。意象圖用於索引，標有「實際畫面」的是作品截圖。作者的各件作品與素材保留各自授權，本頁未授予另外的再散布權。
+網站自製介面及旋律由本專案提供。作者頭像為 FloofyFox 提供的創作者識別。首頁原創角色由 FloofyFox 提供。森林插畫以 imagegen 繪製初稿，搭配 Google Nano Banana 3 製作角色、背景和植被圖層。白狐轉耳使用 Google Nano Banana 3 依原畫繪製的連續畫格，並以原生 Canvas 播放。龍尾與拱門光影由本專案繪製。作品意象圖使用 imagegen 協助繪製。意象圖用於索引，標有「實際畫面」的是作品截圖。作者的各件作品與素材保留各自授權，本頁未授予另外的再散布權。
 
 作者網站截圖
 微光書庫-2.5D PARALLAX 場景展示  (NB3xCODEX)　https://glow-library-7m4k.beanfox.chatgpt.site
