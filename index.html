@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#24352d">
+  <meta name="description" content="FloofyFox 的個人作品集。造一點自用的工具，紀錄一點隨手的靈感。">
+  <meta property="og:title" content="FloofyFox 作品集">
+  <meta property="og:description" content="造一點自用的工具，紀錄一點隨手的靈感。">
+  <meta property="og:image" content="https://teafox113.github.io/assets/forest-cover.webp">
+  <meta property="og:url" content="https://teafox113.github.io/">
+  <link rel="canonical" href="https://teafox113.github.io/">
+  <title>FloofyFox 作品集</title>
+  <link rel="icon" href="assets/fox.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css?v=111">
+  <link rel="stylesheet" href="forest.css?v=113"><script src="projects.js?v=113" defer></script>
+  <script src="app.js?v=113" defer></script>
+  <script src="forest.js?v=112" defer></script>
+</head>
+<body>
+  <a class="skip" href="#works">跳到作品集</a>
+  <header class="sky" id="home">
+    <div class="glade" role="img" aria-label="FloofyFox 的薄荷綠短耳工匠戴著圓眼鏡，坐在長滿青苔的石階上寫生。圍著紅圍巾的白狐在一旁看著畫冊。">
+      <div class="forest-layer terrain">
+        <picture aria-hidden="true">
+          <source media="(max-width:700px)" srcset="assets/forest-mobile.webp?v=110">
+          <img class="scene" src="assets/forest.webp?v=110" alt="" fetchpriority="high">
+        </picture>
+        <div class="sketchbook">
+          <img src="assets/sketchbook.webp" alt="" width="1440" height="900" fetchpriority="high">
+          <svg class="blink" viewBox="0 0 118 60" aria-hidden="true">
+            <path fill="#f0c697" d="M18 23Q19 16 26 20Q38 33 36 42Q31 47 25 38Z"/>
+            <ellipse cx="89" cy="29" rx="11" ry="14.5" transform="rotate(-20 89 29)" fill="#f1c89d"/>
+            <path fill="none" stroke="#37241c" stroke-width="3.4" stroke-linecap="round" d="M21.5 31q7 6 12 0 M80 31q8 6 19 -3"/>
+          </svg>
+        </div>
+      </div>
+      <div class="forest-layer meadow" aria-hidden="true">
+        <span class="moth copper"><i></i></span>
+        <span class="moth flax"><i></i></span>
+        <span class="moth cream"><i></i></span>
+      </div>
+      <div class="forest-layer tendrils"><img src="assets/ivy.webp" alt="" width="1350" height="348"></div>
+      <img class="forest-layer bracken" src="assets/bracken.webp" alt="" width="1984" height="532">
+    </div>
+    <button id="wind" type="button" class="round" aria-label="暫停森林動態" title="暫停森林動態" hidden>
+      <svg width="17" height="17" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <path class="freeze" d="M6 4h4v16H6zm8 0h4v16h-4z"/>
+        <path class="resume" d="m6 3 14 9-14 9z"/>
+      </svg>
+    </button>
+    <nav class="wrap" aria-label="主選單">
+      <a class="brand" href="#home"><img src="assets/fox-light.svg" width="36" height="32" alt="">FloofyFox</a>
+      <a href="#works" class="nav-works">作品集</a>
+      <button data-open="about">關於我</button>
+      <a class="git" href="https://github.com/Teafox113" target="_blank" rel="noopener noreferrer" aria-label="FloofyFox 的 GitHub，另開分頁"><i data-i="github"></i><span>GitHub</span></a>
+      <button id="music" class="round" aria-pressed="false" aria-label="背景音樂" title="播放背景音樂"><i data-i="mute"></i></button>
+    </nav>
+    <div class="wrap intro">
+      <h1>FloofyFox</h1>
+      <p><span>造一點自用的工具，</span><span>紀錄一點隨手的靈感。</span></p>
+      <a href="#works" class="primary"><i data-i="folder"></i>探索作品</a>
+    </div>
+  </header>
+  <main class="wrap" id="works" tabindex="-1">
+    <div class="toolbar">
+      <h2>作品集</h2>
+      <div id="categories" role="group" aria-label="作品類型"></div>
+      <div class="tools">
+        <label class="search"><i data-i="search"></i><input id="query" type="search" aria-label="搜尋作品" placeholder="搜尋作品" maxlength="70" autocomplete="off"><kbd>/</kbd></label>
+        <div id="layouts" role="group" aria-label="版面">
+          <button title="圖庫檢視" aria-label="圖庫檢視" aria-pressed="true" data-mode="grid"><i data-i="grid"></i></button>
+          <button title="清單檢視" aria-label="清單檢視" aria-pressed="false" data-mode="list"><i data-i="list"></i></button>
+        </div>
+      </div>
+    </div>
+    <div id="count" class="sr" role="status"></div>
+    <div id="gallery"></div>
+    <section id="empty" hidden>
+      <i data-i="search"></i>
+      <h3>沒有符合的作品</h3>
+      <p>試試其他關鍵字，或回到全部作品。</p>
+      <button class="secondary" id="clear">清除搜尋與分類</button>
+    </section>
+    <section id="type" hidden aria-label="鐵狐體試字">
+      <div class="specimen">
+        <h3><button data-open="ferrea">鐵狐體</button></h3>
+        <p>自創字形 : 哥德字的筆畫搭配俐落的幾何斜角。</p>
+        <label for="test-text">試寫英文或數字</label>
+        <div class="editor"><input type="text" spellcheck="false" autocapitalize="off" autocomplete="off" value="Vulpes Ferrea" maxlength="28" id="test-text"><button title="重設試字" aria-label="重設試字" id="reset"><i data-i="reset"></i></button></div>
+        <button class="secondary" data-open="ferrea">字型介紹</button>
+      </div>
+      <div class="sample" aria-hidden="true"><span id="spec-text">Vulpes Ferrea</span></div>
+    </section>
+    <noscript><p>開啟 JavaScript 後可瀏覽作品及試字，或直接到 <a href="https://github.com/Teafox113">GitHub</a> 查看我的專案。</p></noscript>
+  </main>
+  <footer class="wrap">
+    <span><img src="assets/fox.svg" width="27" height="24" alt="">© 2026 FloofyFox</span>
+    <button data-open="about">關於我</button>
+    <button data-open="info">網站資訊</button>
+    <a href="#home">回到頂端</a>
+  </footer>
+  <dialog id="panel" aria-labelledby="panel-title">
+    <button id="close" class="round" aria-label="關閉" autofocus><i data-i="close"></i></button>
+    <div id="content"></div>
+  </dialog>
+</body>
+</html>

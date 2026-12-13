@@ -1,0 +1,34 @@
+FloofyFox · 作品集 v1.1.3
+更新日期 2026-12-13
+https://github.com/Teafox113
+
+網站自製介面及旋律由本專案提供。作者頭像為 FloofyFox 提供的創作者識別。首頁原創角色由 FloofyFox 提供。森林插畫以 imagegen 繪製初稿，搭配 Google Nano Banana 3 製作角色、背景和植被圖層。作品意象圖使用 imagegen 協助繪製。意象圖用於索引，標有「實際畫面」的是作品截圖。作者的各件作品與素材保留各自授權，本頁未授予另外的再散布權。
+
+作者網站截圖
+微光書庫-2.5D PARALLAX 場景展示  (NB3xCODEX)　https://glow-library-7m4k.beanfox.chatgpt.site
+伊格四張牌　https://yig-four-cards.beanfox.chatgpt.site
+慢慢清邁　https://slow-chiangmai-feb2027-5p.beanfox.chatgpt.site
+公主的防線 · 朋友試玩版　https://princess-defense-playtest.beanfox.chatgpt.site
+Abyss / Ricochet　https://abyss-ricochet-pocket.beanfox.chatgpt.site
+
+工具展示圖與字樣表
+https://github.com/Teafox113/novel-studio/blob/main/docs/screenshots/writing-workspace.png
+https://github.com/Teafox113/bit-draw/blob/main/docs/readme/cover.svg
+https://github.com/Teafox113/FlyCNS-Desktop-Pet/blob/main/docs/images/brain.zh-TW.png
+https://github.com/Teafox113/iphone-bridge/blob/main/docs/screenshots/windows-clean.png
+https://github.com/Teafox113/vulpes-ferrea/blob/main/documentation/specimen.png
+上述原作僅供作品展示，相關 MIT 文件隨附於 assets 資料夾（bit-draw、FlyCNS-Desktop-Pet、iphone-bridge）。FlyCNS 的資料來源另見原庫的 THIRD_PARTY_LICENSES.md。
+
+字型
+Fraunces，@fontsource-variable/fraunces 5.3.2，拉丁可變字型，SIL OFL 1.1
+Copyright 2018 The Fraunces Project Authors
+https://github.com/undercasetype/Fraunces
+授權全文見 assets/OFL-Fraunces.txt
+
+鐵狐體 Vulpes Ferrea Regular 0.310，SIL OFL 1.1
+Copyright 2026 The Vulpes Ferrea Project Authors
+https://github.com/Teafox113/vulpes-ferrea
+授權全文見 assets/OFL-Vulpes.txt
+
+GitHub 圖示僅用於識別對應的服務與連結。GitHub 名稱及標誌均歸 GitHub, Inc. 所有。
+繁體中文透過訪客裝置字型顯示。網站沒有載入外部 JavaScript 套件。
