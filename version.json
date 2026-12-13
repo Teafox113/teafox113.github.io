@@ -1,24 +1,25 @@
 {
   "appName": "FloofyFox 作品集",
   "fileName": "index.html",
-  "version": "1.1.4",
-  "modifiedDate": "2026-12-13",
+  "version": "1.2.0",
+  "modifiedDate": "2026-12-14",
   "creator": "FloofyFox",
   "creatorUrl": "https://github.com/Teafox113",
   "creatorAvatar": "assets/creator-avatar.png",
   "edition": "Web App · 靜態網頁",
   "usageScenario": "個人作品展示、試玩及儲存庫導覽",
-  "dataHandling": "本機篩選及試字，沒有自建後端或使用者追蹤。託管與外部連結受各該服務規範。",
+  "dataHandling": "本機篩選及試字，沒有自建後端或使用者追蹤。託管與外部連結受各該服務規範。本機讀取時鐘調整天色，無定位。",
   "features": [
     "繁中作品圖庫與清單",
     "關鍵字與分類",
     "作品畫面與外連",
     "鐵狐體試字",
     "選用合成配樂",
-    "可暫停的森林分層插畫"
+    "可暫停的森林分層插畫",
+    "白狐折耳、龍尾擺動與當地時段光影"
   ],
   "releaseNotes": [
-    "深淵彈珠更新為 v0.11.0 的選單與實機畫面，並補上三章九波、遺物和雙操作模式介紹。"
+    "白狐會折耳回應輕點，工匠的龍尾會擺動，拱門外的天色隨訪客裝置的當地時間變化。"
   ],
   "thirdPartyLibraries": [
     "Fraunces (Fontsource 5.3.2) OFL-1.1",
