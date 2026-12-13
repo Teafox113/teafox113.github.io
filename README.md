@@ -1,6 +1,6 @@
 # FloofyFox 作品集
 
-FloofyFox · v1.1.3 · 2026-12-13
+FloofyFox · v1.1.4 · 2026-12-13
 
 [開啟動態作品集](https://teafox113.github.io/) · [GitHub](https://github.com/Teafox113) · 靜態 Web App · 主檔案 [index.html](index.html)
 

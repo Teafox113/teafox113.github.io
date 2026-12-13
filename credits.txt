@@ -1,4 +1,4 @@
-FloofyFox · 作品集 v1.1.3
+FloofyFox · 作品集 v1.1.4
 更新日期 2026-12-13
 https://github.com/Teafox113
 
@@ -9,7 +9,7 @@ https://github.com/Teafox113
 伊格四張牌　https://yig-four-cards.beanfox.chatgpt.site
 慢慢清邁　https://slow-chiangmai-feb2027-5p.beanfox.chatgpt.site
 公主的防線 · 朋友試玩版　https://princess-defense-playtest.beanfox.chatgpt.site
-Abyss / Ricochet　https://abyss-ricochet-pocket.beanfox.chatgpt.site
+Abyss / Ricochet · 深淵彈珠 v0.11.0（封面與實機畫面）　https://abyss-ricochet-pocket.beanfox.chatgpt.site
 
 工具展示圖與字樣表
 https://github.com/Teafox113/novel-studio/blob/main/docs/screenshots/writing-workspace.png

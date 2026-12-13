@@ -31,12 +31,13 @@ function urlFor(p){return p.site || gh+'/'+p.repo}
 function external(url,body,classes,label){
   return '<a target="_blank" rel="noopener noreferrer" class="'+classes+'" href="'+url+'" title="'+label+'（另開分頁）" aria-label="'+label+'（另開分頁）">'+body+'</a>';
 }
+function imageQuery(p){return p.imageVersion?'?v='+encodeURIComponent(p.imageVersion):''}
 function card(p,i){
   const status = p.status ? '<span class="work-status" aria-hidden="true">'+p.status+'</span>' : '';
   const cue = p.status ? '・'+p.status : '';
   const shortcut = (p.site?external(p.site,icon('globe'),'jump',p.name+cue+'・'+p.action):'')
     + (p.repo?external(gh+'/'+p.repo,icon('github'),'jump',p.name+'・GitHub'):'');
-  return '<article><div class="cover"><img src="assets/'+p.id+'.webp" alt="" '+(i>2?'loading="lazy"':'')+'>'+status+'</div>'+
+  return '<article><div class="cover"><img src="assets/'+p.id+'.webp'+imageQuery(p)+'" alt="" '+(i>2?'loading="lazy"':'')+'>'+status+'</div>'+
     '<div class="caption"><h3><button class="card-link" data-open="'+p.id+'" aria-haspopup="dialog">'+p.name+(cue?'<span class="sr">'+cue+'</span>':'')+'</button></h3>'+
     '<div class="jumps">'+shortcut+'</div><p>'+p.line+'</p><span class="kind">'+p.category+'</span></div></article>';
 }
@@ -84,7 +85,7 @@ function detail(p){
   const repo=p.repo?action(gh+'/'+p.repo,'GitHub 專案','github',!site&&!p.release):'';
   const release=p.release?action(urlFor(p)+'/releases','查看發行版本','releases',true):'';
   const other=p.related?action(gh+'/'+p.related,'擴充功能政策','book'):'';
-  const shot=p.screen?'<figure><img src="assets/'+p.id+'-screen.'+p.screen+'" alt="'+p.name+' '+(p.caption||'實際畫面')+'"><figcaption>'+(p.caption||'實際畫面')+'</figcaption></figure>':
+  const shot=p.screen?'<figure><img src="assets/'+p.id+'-screen.'+p.screen+imageQuery(p)+'" alt="'+p.name+' '+(p.caption||'實際畫面')+'"><figcaption>'+(p.caption||'實際畫面')+'</figcaption></figure>':
     '<img class="still" src="assets/'+p.id+'.webp" alt="">';
   return '<div class="copy"><h2 id="panel-title">'+p.name+'</h2><div class="byline">'+p.platform+'</div><p>'+p.body+
     '</p><div class="actions">'+site+release+repo+other+'</div></div>'+shot;
@@ -96,10 +97,10 @@ function about(){
     '<div class="actions">'+action(gh,'我的 GitHub','github',true)+'</div></div>';
 }
 function info(){
-  return '<div class="copy info"><h2 id="panel-title">網站資訊</h2><div class="byline">FloofyFox · 作品集 v1.1.3 · 2026-12-13</div>'+
-    '<h3>本版內容</h3><p>本次更新了微光書庫、創作工具和實用工具的介紹。「公主的防線」仍在開發中，可開啟試玩版。首頁有 FloofyFox 的原創角色和白狐。石座和草地會一起移動，前方的藤蔓、蝴蝶與蕨葉各有不同的速度。可按右下角的按鈕暫停動態，也會依裝置的減少動態設定顯示靜態插畫。</p><p>作品集收錄互動網站、遊戲與工具，可搜尋、切換清單、查看作品畫面和試寫鐵狐體。封面為作品意象插畫。各作品的支援環境與授權請見原專案。</p>'+
+  return '<div class="copy info"><h2 id="panel-title">網站資訊</h2><div class="byline">FloofyFox · 作品集 v1.1.4 · 2026-12-13</div>'+
+    '<h3>本版內容</h3><p>本次更新了深淵彈珠的封面與實機畫面。「公主的防線」仍在開發中，可開啟試玩版。首頁有 FloofyFox 的原創角色和白狐。石座和草地會一起移動，前方的藤蔓、蝴蝶與蕨葉各有不同的速度。可按右下角的按鈕暫停動態，也會依裝置的減少動態設定顯示靜態插畫。</p><p>作品集收錄互動網站、遊戲與工具，可搜尋、切換清單、查看作品畫面和試寫鐵狐體。深淵彈珠的封面取自遊戲主畫面，其餘封面為作品意象插畫。各作品的支援環境與授權請見原專案。</p>'+
     '<h3>隱私與使用</h3><p>搜尋、試字與音樂都在瀏覽器內處理。本站沒有加入訪客追蹤，重新整理即清除輸入。外部網站和代管服務依各自的政策處理連線。作品清單由作者整理，沒有即時同步。</p>'+
-    '<h3>素材與授權</h3><p>首頁插畫使用 imagegen 與 Nano Banana 3 輔助繪製，作品封面使用 imagegen。頭像由 FloofyFox 提供。配樂由瀏覽器合成。本站使用原生 JavaScript。</p>'+
+    '<h3>素材與授權</h3><p>首頁插畫使用 imagegen 與 Nano Banana 3 輔助繪製，作品意象插畫使用 imagegen。頭像由 FloofyFox 提供。配樂由瀏覽器合成。本站使用原生 JavaScript。</p>'+
     '<div class="credits"><a href="assets/OFL-Fraunces.txt" target="_blank" rel="noopener">Fraunces · OFL 1.1</a><a href="assets/OFL-Vulpes.txt" target="_blank" rel="noopener">鐵狐體 · OFL 1.1</a><a href="credits.txt" target="_blank" rel="noopener">完整素材來源</a></div></div>';
 }
 function show(key){

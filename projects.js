@@ -25,10 +25,10 @@ const projects = [
     tags:'bit draw 像素畫 美術 圖片 繪圖',repo:'bit-draw'
   },
   {
-    id:'abyss', name:'Abyss / Ricochet',category:'遊戲',platform:'網頁 · 彈珠 Roguelike',screen:'jpg',
-    line:'在深海的霓虹球桌上，打一場彈珠冒險。',
-    body:'這款原型把掌機風格的畫面、深海怪談與彈珠台放在一起。選擇開局方式，進入球桌，試著讓每一次反彈都替下一擊留下機會。',
-    tags:'克蘇魯 彈球 街機 深淵 pinball',site:'https://abyss-ricochet-pocket.beanfox.chatgpt.site',action:'進入球桌'
+    id:'abyss', name:'Abyss / Ricochet',category:'遊戲',platform:'深淵彈珠 · 網頁 · v0.11.0',screen:'jpg',caption:'實際畫面 · 第一章「潮聲之下」｜沉沒檔案館',imageVersion:'0110',
+    line:'用銀球敲開書閘，尋找妹妹留下的三頁手記。',
+    body:'妹妹失蹤七天後，海浪送回了她的館員證。選擇雙撥片或反彈橫條，從沉沒檔案館一路打到深海之王的書桌。三章九波的旅程中，有十六種遺物可供搭配，還能把銀球送上第二層軌道。手機請直向遊玩。',
+    tags:'克蘇魯 彈球 街機 深淵彈珠 pinball Roguelike 遺物',site:'https://abyss-ricochet-pocket.beanfox.chatgpt.site',action:'進入球桌'
   },
   {
     id:'fly', name:'果蠅桌寵',category:'實用工具',platform:'Windows · 實驗原型',screen:'png',
